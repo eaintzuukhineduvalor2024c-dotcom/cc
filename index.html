@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,9 +21,7 @@
       --soft: #f0efeb;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -33,13 +30,8 @@
       color: var(--text);
     }
 
-    button, select {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
 
     .topbar {
       padding: 22px 5%;
@@ -69,9 +61,7 @@
       padding: 35px 5%;
     }
 
-    .intro {
-      margin-bottom: 25px;
-    }
+    .intro { margin-bottom: 25px; }
 
     .eyebrow {
       color: var(--muted);
@@ -104,6 +94,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
+      min-width: 0;
     }
 
     .viewer-heading {
@@ -112,11 +103,10 @@
       align-items: center;
       padding: 17px 20px;
       border-bottom: 1px solid var(--border);
+      gap: 12px;
     }
 
-    .viewer-heading strong {
-      font-size: 13px;
-    }
+    .viewer-heading strong { font-size: 13px; }
 
     .viewer-heading span {
       font-size: 11px;
@@ -126,11 +116,13 @@
     .viewer-wrap {
       position: relative;
       background: #eeede9;
+      width: 100%;
     }
 
     model-viewer {
+      display: block;
       width: 100%;
-      height: 570px;
+      height: 650px;
       background: #eeede9;
       --poster-color: #eeede9;
       --progress-bar-color: #333;
@@ -147,9 +139,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .control-button,
-    .camera-button,
-    .action-button {
+    .control-button, .camera-button, .action-button {
       border: 1px solid var(--border);
       background: white;
       color: var(--text);
@@ -159,22 +149,18 @@
       transition: 0.2s;
     }
 
-    .control-button:hover,
-    .camera-button:hover,
-    .action-button:hover {
+    .control-button:hover, .camera-button:hover, .action-button:hover {
       background: var(--soft);
       border-color: #aaa;
     }
 
-    .control-button.primary,
-    .action-button.primary {
+    .control-button.primary, .action-button.primary {
       background: var(--accent);
       color: white;
       border-color: var(--accent);
     }
 
-    .control-button.primary:hover,
-    .action-button.primary:hover {
+    .control-button.primary:hover, .action-button.primary:hover {
       background: #555;
     }
 
@@ -182,6 +168,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
 
     .section {
@@ -189,6 +176,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      min-width: 0;
     }
 
     .section-title {
@@ -204,10 +192,7 @@
       margin: 0 0 15px;
     }
 
-    .hotspot-list {
-      display: grid;
-      gap: 8px;
-    }
+    .hotspot-list { display: grid; gap: 8px; }
 
     .hotspot-item {
       width: 100%;
@@ -286,9 +271,7 @@
       gap: 8px;
     }
 
-    .button-grid button {
-      width: 100%;
-    }
+    .button-grid button { width: 100%; }
 
     .full-button {
       width: 100%;
@@ -332,8 +315,6 @@
       min-height: 18px;
     }
 
-    /* Hotspots */
-
     .Hotspot {
       display: block;
       width: 18px;
@@ -346,9 +327,7 @@
       position: relative;
     }
 
-    .Hotspot:hover {
-      transform: scale(1.2);
-    }
+    .Hotspot:hover { transform: scale(1.2); }
 
     .HotspotAnnotation {
       position: absolute;
@@ -380,9 +359,7 @@
       background: #333;
     }
 
-    .hide {
-      display: none;
-    }
+    .hide { display: none; }
 
     #ar-button {
       position: absolute;
@@ -395,19 +372,11 @@
       font-size: 12px;
     }
 
-    #ar-prompt {
-      display: none;
-    }
+    #ar-prompt { display: none; }
 
     @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-
-      model-viewer {
-        height: 500px;
-      }
-
+      .workspace { grid-template-columns: 1fr; }
+      model-viewer { height: 560px; }
       .side-panel {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -415,38 +384,23 @@
     }
 
     @media (max-width: 600px) {
-      .page {
-        padding: 25px 4%;
-      }
-
-      .side-panel {
-        display: flex;
-      }
-
-      model-viewer {
-        height: 420px;
-      }
-
-      .topbar {
-        padding: 17px 4%;
-      }
-
-      .topbar-note {
-        display: none;
-      }
+      .page { padding: 25px 4%; }
+      .side-panel { display: flex; }
+      model-viewer { height: 460px; }
+      .topbar { padding: 17px 4%; }
+      .topbar-note { display: none; }
+      .viewer-heading { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="brand">PRODUCT EXPERIENCE</div>
   <div class="topbar-note">INTERACTIVE 3D SHOWCASE</div>
 </header>
 
 <main class="page">
-
   <div class="intro">
     <div class="eyebrow">Product / 3D Exploration</div>
     <h1>Interactive Product Overview</h1>
@@ -457,18 +411,13 @@
   </div>
 
   <div class="workspace">
-
-    <!-- 3D PRODUCT VIEWER -->
-
     <section class="viewer-panel">
-
       <div class="viewer-heading">
         <strong>3D Product Viewer</strong>
         <span>Drag to rotate · Scroll to zoom</span>
       </div>
 
       <div class="viewer-wrap">
-
         <model-viewer
           id="viewer"
           src="assignment 2 new glb.glb"
@@ -482,45 +431,38 @@
           shadow-intensity="1"
           shadow-softness="0.9"
           exposure="1"
-          autoplay
-          animation-name="Glass domeAction.002"
-          camera-orbit="0deg 75deg 100%"
-          min-camera-orbit="auto auto 0.3m"
-          max-camera-orbit="auto auto 100m"
-          field-of-view="45deg"
+          camera-target="auto"
+          camera-orbit="0deg 75deg auto"
+          field-of-view="30deg"
+          min-camera-orbit="auto auto 0.1m"
+          max-camera-orbit="auto auto 10000m"
           interaction-prompt="auto"
           loading="eager">
 
-          <!-- PLANT BOX HOTSPOT -->
-
-          <button
-            class="Hotspot"
+          <button class="Hotspot"
             slot="hotspot-1"
             data-surface="1 0 317 251 252 -33.677 32.525 2.152"
             data-visibility-attribute="visible"
-            data-feature="plant">
+            data-feature="plant"
+            aria-label="Plant Box">
             <div class="HotspotAnnotation">Plant Box</div>
           </button>
 
-          <!-- HOLOGRAM HOTSPOT -->
-
-          <button
-            class="Hotspot"
+          <button class="Hotspot"
             slot="hotspot-2"
             data-surface="3 0 4908 4909 4910 -230.799 181.042 50.757"
             data-visibility-attribute="visible"
-            data-feature="hologram">
+            data-feature="hologram"
+            aria-label="Hologram">
             <div class="HotspotAnnotation">Hologram</div>
           </button>
 
-          <!-- GLASS DOME HOTSPOT -->
-
-          <button
-            class="Hotspot"
+          <button class="Hotspot"
             slot="hotspot-3"
             data-surface="0 0 44 124 125 4.405 -649.192 645.787"
             data-visibility-attribute="visible"
-            data-feature="glass">
+            data-feature="glass"
+            aria-label="Glass Dome">
             <div class="HotspotAnnotation">Glass Dome</div>
           </button>
 
@@ -528,18 +470,13 @@
             <div class="update-bar"></div>
           </div>
 
-          <button slot="ar-button" id="ar-button">
-            View in your space
-          </button>
+          <button slot="ar-button" id="ar-button">View in your space</button>
 
           <div id="ar-prompt">
             <img src="ar_hand_prompt.png" alt="">
           </div>
-
         </model-viewer>
       </div>
-
-      <!-- ZOOM AND VIEWER CONTROLS -->
 
       <div class="viewer-controls">
         <button class="control-button" id="zoomIn">＋ Zoom In</button>
@@ -547,15 +484,9 @@
         <button class="control-button" id="resetCamera">Reset View</button>
         <button class="control-button" id="fullscreen">Fullscreen</button>
       </div>
-
     </section>
 
-    <!-- RIGHT CONTROL PANEL -->
-
     <aside class="side-panel">
-
-      <!-- PRODUCT OVERVIEW -->
-
       <section class="section">
         <h2 class="section-title">Product Overview</h2>
         <p class="section-description">
@@ -563,30 +494,21 @@
         </p>
 
         <div class="hotspot-list">
-
           <button class="hotspot-item" data-select-feature="plant">
-            <span>01 — Plant Box</span>
-            <span>Explore ↗</span>
+            <span>01 — Plant Box</span><span>Explore ↗</span>
           </button>
-
           <button class="hotspot-item" data-select-feature="hologram">
-            <span>02 — Hologram</span>
-            <span>Explore ↗</span>
+            <span>02 — Hologram</span><span>Explore ↗</span>
           </button>
-
           <button class="hotspot-item" data-select-feature="glass">
-            <span>03 — Glass Dome</span>
-            <span>Explore ↗</span>
+            <span>03 — Glass Dome</span><span>Explore ↗</span>
           </button>
-
         </div>
 
         <div class="status" id="featureStatus">
           Select a product feature to explore.
         </div>
       </section>
-
-      <!-- MATERIAL VARIANTS -->
 
       <section class="section">
         <h2 class="section-title">Material Variants</h2>
@@ -596,30 +518,21 @@
         </p>
 
         <div class="material-options">
-
           <button class="material-button active" data-material="grey">
-            <span class="swatch grey"></span>
-            Grey Plastic
+            <span class="swatch grey"></span>Grey Plastic
           </button>
-
           <button class="material-button" data-material="purple">
-            <span class="swatch purple"></span>
-            Purple Plastic
+            <span class="swatch purple"></span>Purple Plastic
           </button>
-
           <button class="material-button" data-material="white">
-            <span class="swatch white"></span>
-            White Plastic
+            <span class="swatch white"></span>White Plastic
           </button>
-
         </div>
 
         <div class="status" id="materialStatus">
           Current finish: Grey Plastic.
         </div>
       </section>
-
-      <!-- ANIMATION CONTROLS -->
 
       <section class="section">
         <h2 class="section-title">Animation Controls</h2>
@@ -628,27 +541,14 @@
         </p>
 
         <select id="animationSelect" class="animation-select">
-          <option value="">Loading animations...</option>
+          <option value="">Waiting for model...</option>
         </select>
 
         <div class="button-grid">
-
-          <button class="action-button primary" id="playAnimation">
-            ▶ Play
-          </button>
-
-          <button class="action-button" id="pauseAnimation">
-            Ⅱ Pause
-          </button>
-
-          <button class="action-button" id="restartAnimation">
-            ↻ Restart
-          </button>
-
-          <button class="action-button" id="stopAnimation">
-            ■ Stop
-          </button>
-
+          <button class="action-button primary" id="playAnimation">▶ Play</button>
+          <button class="action-button" id="pauseAnimation">Ⅱ Pause</button>
+          <button class="action-button" id="restartAnimation">↻ Restart</button>
+          <button class="action-button" id="stopAnimation">■ Stop</button>
         </div>
 
         <button class="action-button primary full-button" id="playAll">
@@ -665,7 +565,6 @@
 
         <div class="speed-row">
           <label for="animationSpeed">Animation Speed</label>
-
           <select id="animationSpeed">
             <option value="0.5">0.5× Slow</option>
             <option value="1" selected>1× Normal</option>
@@ -675,11 +574,9 @@
         </div>
 
         <div class="status" id="animationStatus">
-          Waiting for model animations...
+          Loading model animations...
         </div>
       </section>
-
-      <!-- CAMERA POSITIONS -->
 
       <section class="section">
         <h2 class="section-title">Camera Positions</h2>
@@ -688,30 +585,17 @@
         </p>
 
         <div class="camera-options">
-
-          <button class="camera-button active" data-camera="front">
-            Front
-          </button>
-
-          <button class="camera-button" data-camera="side">
-            Side
-          </button>
-
-          <button class="camera-button" data-camera="top">
-            Top
-          </button>
-
+          <button class="camera-button active" data-camera="front">Front</button>
+          <button class="camera-button" data-camera="side">Side</button>
+          <button class="camera-button" data-camera="top">Top</button>
         </div>
       </section>
-
     </aside>
   </div>
 </main>
 
 <script type="module">
-
   const viewer = document.querySelector("#viewer");
-
   const $ = (id) => document.getElementById(id);
 
   const featureStatus = $("featureStatus");
@@ -719,46 +603,41 @@
   const animationStatus = $("animationStatus");
 
   let plantMaterial = null;
-
   let playAllRequested = false;
   let playbackVersion = 0;
-  let currentAnimation = "";
+  let sequenceTimer = null;
 
   // --------------------------------------------------
-  // MODEL LOADING
+  // MODEL LOADING AND INITIAL SETUP
   // --------------------------------------------------
 
   viewer.addEventListener("load", () => {
-
     console.log("3D model loaded.");
+
+    // Reframe the camera to show the complete model.
+    viewer.updateFraming();
+    viewer.cameraTarget = "auto";
+    viewer.cameraOrbit = "0deg 75deg auto";
+    viewer.fieldOfView = "30deg";
+    viewer.jumpCameraToGoal();
 
     setupMaterials();
     setupAnimations();
-
   });
 
   viewer.addEventListener("progress", (event) => {
-
     const bar = viewer.querySelector(".update-bar");
+    const progressBar = viewer.querySelector(".progress-bar");
     const progress = event.detail.totalProgress;
 
-    if (bar) {
-      bar.style.width = `${progress * 100}%`;
-    }
-
-    const progressBar = viewer.querySelector(".progress-bar");
-
-    if (progressBar) {
-      progressBar.classList.toggle("hide", progress >= 1);
-    }
-
+    if (bar) bar.style.width = `${progress * 100}%`;
+    if (progressBar) progressBar.classList.toggle("hide", progress >= 1);
   });
 
-  viewer.addEventListener("error", () => {
-
+  viewer.addEventListener("error", (event) => {
+    console.error("Model loading error:", event);
     animationStatus.textContent =
-      "Error: Model could not be loaded. Check your GLB filename and folder location.";
-
+      "Model failed to load. Check the GLB filename and file location.";
   });
 
   // --------------------------------------------------
@@ -766,287 +645,204 @@
   // --------------------------------------------------
 
   function setupMaterials() {
-
     const materials = viewer.model?.materials;
 
     if (!materials || materials.length <= 1) {
-
       materialStatus.textContent =
-        "Could not find plant base material at index 1.";
-
+        "Plant material was not found at material index 1.";
       return;
     }
 
-    // Material index 1 is the plant base material.
-
+    // This keeps the material index used in your original project.
     plantMaterial = materials[1];
 
-    const pbr = plantMaterial.pbrMetallicRoughness;
-
-    // Apply default finish.
+    if (!plantMaterial?.pbrMetallicRoughness) {
+      materialStatus.textContent =
+        "Selected material does not support the expected plastic finish.";
+      plantMaterial = null;
+      return;
+    }
 
     applyMaterial("grey");
-
-    console.log(
-      "Plant base material connected:",
-      plantMaterial.name
-    );
-
   }
 
   function applyMaterial(type) {
-
     if (!plantMaterial) {
-
-      materialStatus.textContent =
-        "Plant base material is not ready.";
-
+      materialStatus.textContent = "Plant base material is not ready.";
       return;
     }
 
-    const pbr = plantMaterial.pbrMetallicRoughness;
-
     const variants = {
-
       grey: {
         name: "Grey Plastic",
         color: [0.42, 0.44, 0.47, 1],
         metallic: 0,
         roughness: 0.62
       },
-
       purple: {
         name: "Purple Plastic",
         color: [0.30, 0.035, 0.78, 1],
         metallic: 0,
         roughness: 0.55
       },
-
       white: {
         name: "White Plastic",
         color: [0.96, 0.96, 0.94, 1],
         metallic: 0,
         roughness: 0.55
       }
-
     };
 
     const selected = variants[type];
-
     if (!selected) return;
 
-    // Remove the original texture to show the selected colour.
+    try {
+      const pbr = plantMaterial.pbrMetallicRoughness;
 
-    if (pbr.baseColorTexture) {
-      pbr.baseColorTexture.setTexture(null);
+      // Remove the base texture when the API supports it,
+      // so the selected plastic colour is clearly visible.
+      if (pbr.baseColorTexture &&
+          typeof pbr.baseColorTexture.setTexture === "function") {
+        pbr.baseColorTexture.setTexture(null);
+      }
+
+      pbr.setBaseColorFactor(selected.color);
+      pbr.setMetallicFactor(selected.metallic);
+      pbr.setRoughnessFactor(selected.roughness);
+
+      document.querySelectorAll(".material-button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.material === type
+        );
+      });
+
+      materialStatus.textContent = "Current finish: " + selected.name + ".";
+    } catch (error) {
+      console.error("Material update failed:", error);
+      materialStatus.textContent =
+        "Could not update this material. Check the material setup in the GLB.";
     }
-
-    pbr.setBaseColorFactor(selected.color);
-    pbr.setMetallicFactor(selected.metallic);
-    pbr.setRoughnessFactor(selected.roughness);
-
-    document.querySelectorAll(".material-button").forEach(button => {
-
-      button.classList.toggle(
-        "active",
-        button.dataset.material === type
-      );
-
-    });
-
-    materialStatus.textContent =
-      "Current finish: " + selected.name + ".";
-
   }
 
   document.querySelectorAll(".material-button").forEach(button => {
-
     button.addEventListener("click", () => {
       applyMaterial(button.dataset.material);
     });
-
   });
 
   // --------------------------------------------------
-  // PRODUCT OVERVIEW / HOTSPOTS
+  // PRODUCT FEATURES AND HOTSPOTS
   // --------------------------------------------------
 
   const featureDescriptions = {
-
-    plant:
-      "Plant Box selected. This is the plant base and material variant area.",
-
-    hologram:
-      "Hologram selected. This feature remains unchanged when materials are switched.",
-
-    glass:
-      "Glass Dome selected. This feature remains unchanged when materials are switched."
-
+    plant: "Plant Box selected. This is the plant base and material variant area.",
+    hologram: "Hologram selected. This feature remains unchanged when materials are switched.",
+    glass: "Glass Dome selected. This feature remains unchanged when materials are switched."
   };
 
   function selectFeature(feature) {
-
     const description = featureDescriptions[feature];
-
     if (!description) return;
 
     featureStatus.textContent = description;
 
     document.querySelectorAll(".hotspot-item").forEach(button => {
-
       button.classList.toggle(
         "active",
         button.dataset.selectFeature === feature
       );
-
     });
 
-    const hotspot = viewer.querySelector(
-      `[data-feature="${feature}"]`
-    );
-
-    if (hotspot) {
-
-      const position = hotspot.getAttribute("data-position");
-
-      if (position) {
-        viewer.cameraTarget = position;
-      }
-
-      hotspot.click();
-
-    }
-
+    // Do not call hotspot.click() here.
+    // That caused recursive clicks and stopped other controls working.
   }
 
   document.querySelectorAll("[data-select-feature]").forEach(button => {
-
     button.addEventListener("click", () => {
       selectFeature(button.dataset.selectFeature);
     });
-
   });
 
   viewer.querySelectorAll(".Hotspot").forEach(hotspot => {
-
     hotspot.addEventListener("click", () => {
-
-      const feature = hotspot.dataset.feature;
-
-      selectFeature(feature);
-
+      selectFeature(hotspot.dataset.feature);
     });
-
   });
 
   // --------------------------------------------------
-  // CAMERA ANGLES
+  // CAMERA PRESETS
   // --------------------------------------------------
 
   const cameraPresets = {
-
-    front: {
-      orbit: "0deg 75deg 100%",
-      target: "auto"
-    },
-
-    side: {
-      orbit: "90deg 75deg 100%",
-      target: "auto"
-    },
-
-    top: {
-      orbit: "0deg 5deg 100%",
-      target: "auto"
-    }
-
+    front: { orbit: "0deg 75deg auto" },
+    side: { orbit: "90deg 75deg auto" },
+    top: { orbit: "0deg 5deg auto" }
   };
 
   function setCamera(position) {
-
     const preset = cameraPresets[position];
-
     if (!preset) return;
 
+    viewer.cameraTarget = "auto";
     viewer.cameraOrbit = preset.orbit;
-    viewer.cameraTarget = preset.target;
-    viewer.fieldOfView = "45deg";
-
+    viewer.fieldOfView = "30deg";
     viewer.jumpCameraToGoal();
 
     document.querySelectorAll(".camera-button").forEach(button => {
-
       button.classList.toggle(
         "active",
         button.dataset.camera === position
       );
-
     });
-
   }
 
   document.querySelectorAll(".camera-button").forEach(button => {
-
     button.addEventListener("click", () => {
       setCamera(button.dataset.camera);
     });
-
   });
 
   // --------------------------------------------------
   // ZOOM CONTROLS
   // --------------------------------------------------
 
-  function changeZoom(direction) {
-
+  function changeZoom(multiplier) {
     const orbit = viewer.getCameraOrbit();
-
-    let newRadius = orbit.radius * direction;
-
-    newRadius = Math.max(
-      0.3,
-      Math.min(newRadius, 100)
+    const newRadius = Math.max(
+      0.1,
+      Math.min(orbit.radius * multiplier, 10000)
     );
 
     viewer.cameraOrbit =
       `${orbit.theta}rad ${orbit.phi}rad ${newRadius}m`;
-
   }
 
-  $("zoomIn").addEventListener("click", () => {
-    changeZoom(0.8);
-  });
-
-  $("zoomOut").addEventListener("click", () => {
-    changeZoom(1.25);
-  });
+  $("zoomIn").addEventListener("click", () => changeZoom(0.8));
+  $("zoomOut").addEventListener("click", () => changeZoom(1.25));
 
   $("resetCamera").addEventListener("click", () => {
-
-    viewer.cameraOrbit = "0deg 75deg 100%";
+    viewer.updateFraming();
     viewer.cameraTarget = "auto";
-    viewer.fieldOfView = "45deg";
-
+    viewer.cameraOrbit = "0deg 75deg auto";
+    viewer.fieldOfView = "30deg";
     viewer.jumpCameraToGoal();
 
+    document.querySelectorAll(".camera-button").forEach(button => {
+      button.classList.toggle("active", button.dataset.camera === "front");
+    });
   });
 
   $("fullscreen").addEventListener("click", async () => {
-
     try {
-
       if (!document.fullscreenElement) {
         await viewer.requestFullscreen();
       } else {
         await document.exitFullscreen();
       }
-
     } catch (error) {
-
       console.error("Fullscreen unavailable:", error);
-
     }
-
   });
 
   // --------------------------------------------------
@@ -1054,32 +850,23 @@
   // --------------------------------------------------
 
   function setupAnimations() {
-
     const animations = viewer.availableAnimations || [];
     const select = $("animationSelect");
 
     select.innerHTML = "";
 
     if (animations.length === 0) {
-
-      select.innerHTML =
-        '<option value="">No animations found</option>';
-
+      select.innerHTML = '<option value="">No animations found</option>';
       animationStatus.textContent =
-        "No animations were detected in this GLB.";
-
+        "No animation clips were found in this GLB file.";
       return;
     }
 
     animations.forEach((name, index) => {
-
       const option = document.createElement("option");
-
       option.value = name;
       option.textContent = `${index + 1}. ${name}`;
-
       select.appendChild(option);
-
     });
 
     const preferredAnimation = "Glass domeAction.002";
@@ -1090,87 +877,72 @@
       select.selectedIndex = 0;
     }
 
-    currentAnimation = select.value;
-
-    viewer.animationName = currentAnimation;
-
-    animationStatus.textContent =
-      `${animations.length} animation(s) detected.`;
-
-  }
-
-  $("animationSelect").addEventListener("change", () => {
-
-    currentAnimation = $("animationSelect").value;
-
-    if (!currentAnimation) return;
-
-    stopPlayback();
-
-    viewer.animationName = currentAnimation;
+    viewer.pause();
+    viewer.animationName = select.value;
+    viewer.timeScale = Number($("animationSpeed").value);
     viewer.currentTime = 0;
 
     animationStatus.textContent =
-      "Selected: " + currentAnimation;
-
-  });
-
-  $("animationSpeed").addEventListener("change", () => {
-
-    viewer.timeScale =
-      Number($("animationSpeed").value);
-
-  });
+      `${animations.length} animation(s) found. Select Play to start.`;
+  }
 
   // --------------------------------------------------
-  // STOP PLAYBACK
+  // SHARED PLAYBACK HELPERS
   // --------------------------------------------------
 
-  function stopPlayback() {
-
+  function cancelSequence() {
     playbackVersion++;
-
     playAllRequested = false;
 
+    if (sequenceTimer !== null) {
+      clearTimeout(sequenceTimer);
+      sequenceTimer = null;
+    }
+  }
+
+  function stopPlayback() {
+    cancelSequence();
     viewer.pause();
     viewer.currentTime = 0;
-
   }
+
+  function applyPlaybackSpeed() {
+    viewer.timeScale = Number($("animationSpeed").value);
+  }
+
+  $("animationSpeed").addEventListener("change", applyPlaybackSpeed);
+
+  $("animationSelect").addEventListener("change", () => {
+    const name = $("animationSelect").value;
+    if (!name) return;
+
+    stopPlayback();
+    viewer.animationName = name;
+    viewer.currentTime = 0;
+    animationStatus.textContent = "Selected: " + name;
+  });
 
   // --------------------------------------------------
   // INDIVIDUAL ANIMATION
   // --------------------------------------------------
 
   function playIndividual(restart = true) {
-
     const name = $("animationSelect").value;
 
     if (!name) {
-
-      animationStatus.textContent =
-        "No animation is selected.";
-
+      animationStatus.textContent = "No animation is selected.";
       return;
     }
 
-    playbackVersion++;
-
-    playAllRequested = false;
-
+    cancelSequence();
+    viewer.pause();
     viewer.animationName = name;
+    applyPlaybackSpeed();
 
-    viewer.timeScale =
-      Number($("animationSpeed").value);
-
-    if (restart) {
-      viewer.currentTime = 0;
-    }
+    if (restart) viewer.currentTime = 0;
 
     viewer.play();
-
-    animationStatus.textContent =
-      "Playing: " + name;
-
+    animationStatus.textContent = "Playing: " + name;
   }
 
   $("playAnimation").addEventListener("click", () => {
@@ -1178,15 +950,9 @@
   });
 
   $("pauseAnimation").addEventListener("click", () => {
-
+    cancelSequence();
     viewer.pause();
-
-    playAllRequested = false;
-    playbackVersion++;
-
-    animationStatus.textContent =
-      "Animation paused.";
-
+    animationStatus.textContent = "Animation paused.";
   });
 
   $("restartAnimation").addEventListener("click", () => {
@@ -1194,173 +960,120 @@
   });
 
   $("stopAnimation").addEventListener("click", () => {
-
     stopPlayback();
-
-    animationStatus.textContent =
-      "Animation stopped.";
-
+    animationStatus.textContent = "Animation stopped.";
   });
 
   // --------------------------------------------------
   // PLAY ALL ANIMATIONS IN SEQUENCE
   // --------------------------------------------------
 
-  async function playAllAnimations() {
+  function waitForCurrentAnimation(version) {
+    return new Promise(resolve => {
+      let finished = false;
 
+      const complete = () => {
+        if (finished) return;
+        finished = true;
+        viewer.removeEventListener("finished", onFinished);
+        if (sequenceTimer !== null) {
+          clearTimeout(sequenceTimer);
+          sequenceTimer = null;
+        }
+        resolve();
+      };
+
+      const onFinished = () => complete();
+
+      viewer.addEventListener("finished", onFinished);
+
+      const duration = Number(viewer.duration) || 5;
+      const speed = Math.max(0.1, Number($("animationSpeed").value));
+
+      sequenceTimer = setTimeout(
+        complete,
+        (duration / speed) * 1000 + 1200
+      );
+
+      if (version !== playbackVersion) complete();
+    });
+  }
+
+  async function playAllAnimations() {
     const animations = viewer.availableAnimations || [];
 
     if (animations.length === 0) {
-
-      animationStatus.textContent =
-        "No animations are available.";
-
+      animationStatus.textContent = "No animations are available.";
       return;
     }
 
     stopPlayback();
-
     const thisPlayback = playbackVersion;
-
     playAllRequested = true;
+    applyPlaybackSpeed();
 
-    viewer.timeScale =
-      Number($("animationSpeed").value);
-
-    animationStatus.textContent =
-      "Playing all animations in sequence...";
+    animationStatus.textContent = "Playing animations one after another...";
 
     for (const name of animations) {
+      if (!playAllRequested || thisPlayback !== playbackVersion) break;
 
-      if (
-        !playAllRequested ||
-        thisPlayback !== playbackVersion
-      ) {
-        break;
-      }
-
+      viewer.pause();
       viewer.animationName = name;
       viewer.currentTime = 0;
+      applyPlaybackSpeed();
+      viewer.play();
 
-      await new Promise(resolve => {
-
-        let completed = false;
-        let fallback;
-
-        const finish = () => {
-
-          if (completed) return;
-
-          completed = true;
-
-          viewer.removeEventListener("finished", finish);
-
-          clearTimeout(fallback);
-
-          resolve();
-
-        };
-
-        viewer.addEventListener("finished", finish);
-
-        const duration = viewer.duration || 5;
-
-        const speed = Math.max(
-          0.1,
-          Number($("animationSpeed").value)
-        );
-
-        fallback = setTimeout(
-          finish,
-          (duration / speed) * 1000 + 1500
-        );
-
-        viewer.play();
-
-      });
-
+      await waitForCurrentAnimation(thisPlayback);
     }
 
     if (thisPlayback === playbackVersion) {
-
       playAllRequested = false;
-
-      animationStatus.textContent =
-        "All animations completed.";
-
+      animationStatus.textContent = "Sequence completed.";
     }
-
   }
 
-  $("playAll").addEventListener("click", () => {
-    playAllAnimations();
-  });
+  $("playAll").addEventListener("click", playAllAnimations);
 
   // --------------------------------------------------
-  // PLAY ALL ANIMATIONS TOGETHER
+  // PLAY ALL TOGETHER
   // --------------------------------------------------
 
-  async function playAllTogether() {
-
+  function playAllTogether() {
     const animations = viewer.availableAnimations || [];
+    const combinedAnimation = "All Animations Together";
 
     if (animations.length === 0) {
-
-      animationStatus.textContent =
-        "No animations are available.";
-
+      animationStatus.textContent = "No animations are available.";
       return;
     }
 
-    // model-viewer plays one animation clip at a time.
-    // This button uses a combined animation clip
-    // exported from Blender.
-
-    const combinedAnimation = "All Animations Together";
-
     if (!animations.includes(combinedAnimation)) {
-
       animationStatus.textContent =
-        "Combined animation not found. Create and export " +
-        "'All Animations Together' in Blender.";
-
+        "A combined clip named 'All Animations Together' is not in this GLB. " +
+        "Create that combined clip in Blender and export again.";
       return;
     }
 
     stopPlayback();
-
     viewer.animationName = combinedAnimation;
-
-    viewer.timeScale =
-      Number($("animationSpeed").value);
-
     viewer.currentTime = 0;
-
+    applyPlaybackSpeed();
     viewer.play();
 
     animationStatus.textContent =
-      "Playing all animations simultaneously.";
-
+      "Playing the combined animation.";
   }
 
-  $("playTogether").addEventListener("click", () => {
-    playAllTogether();
-  });
+  $("playTogether").addEventListener("click", playAllTogether);
 
   // --------------------------------------------------
   // STOP ALL ANIMATIONS
   // --------------------------------------------------
 
   $("stopAll").addEventListener("click", () => {
-
     stopPlayback();
-
-    animationStatus.textContent =
-      "All animations stopped.";
-
+    animationStatus.textContent = "All animations stopped.";
   });
-
 </script>
-
 </body>
 </html>
